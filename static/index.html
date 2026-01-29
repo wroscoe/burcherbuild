@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            display: none;
+        }
+        .translation {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Translation Service</h1>
+    <p>Enter text below to translate it to multiple languages.</p>
+    
+    <form id="translationForm">
+        <textarea id="messageInput" placeholder="Enter text to translate..."></textarea>
+        <button type="submit">Translate</button>
+    </form>
+    
+    <div id="results">
+        <h2>Translations:</h2>
+        <div id="translationResults"></div>
+        <h3>Final Response:</h3>
+        <div id="finalResponse"></div>
+    </div>
+
+    <script>
+        document.getElementById('translationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const message = document.getElementById('messageInput').value;
+            if (!message) {
+                alert('Please enter text to translate');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/translate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message }),
+                });
+                
+                const data = await response.json();
+                
+                // Display the results
+                document.getElementById('results').style.display = 'block';
+                
+                const translationsContainer = document.getElementById('translationResults');
+                translationsContainer.innerHTML = '';
+                
+                data.translations.forEach(translation => {
+                    const div = document.createElement('div');
+                    div.className = 'translation';
+                    div.textContent = translation;
+                    translationsContainer.appendChild(div);
+                });
+                
+                document.getElementById('finalResponse').textContent = data.final_response;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while translating. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

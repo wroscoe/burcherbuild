@@ -1,0 +1,274 @@
+{
+  "projectInfo": {
+    "name": "Sample Construction Project",
+    "startDate": "2025-03-30",
+    "endDate": "2025-10-15",
+    "client": "ABC Development",
+    "location": "123 Main Street"
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "Pre-construction",
+      "startDate": "2025-03-30",
+      "endDate": "2025-04-30",
+      "tasks": [
+        {
+          "id": 101,
+          "name": "Permits and Approvals",
+          "duration": 15,
+          "startDate": "2025-03-30",
+          "endDate": "2025-04-14",
+          "status": "Not Started",
+          "dependencies": []
+        },
+        {
+          "id": 102,
+          "name": "Design Finalization",
+          "duration": 20,
+          "startDate": "2025-04-04",
+          "endDate": "2025-04-24",
+          "status": "Not Started",
+          "dependencies": []
+        },
+        {
+          "id": 103,
+          "name": "Contract Signing",
+          "duration": 5,
+          "startDate": "2023-06-25",
+          "endDate": "2023-06-30",
+          "status": "Not Started",
+          "dependencies": [101, 102]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Site Preparation",
+      "startDate": "2023-07-01",
+      "endDate": "2023-07-20",
+      "tasks": [
+        {
+          "id": 201,
+          "name": "Site Clearing",
+          "duration": 5,
+          "startDate": "2023-07-01",
+          "endDate": "2023-07-05",
+          "status": "Not Started",
+          "dependencies": [103]
+        },
+        {
+          "id": 202,
+          "name": "Excavation",
+          "duration": 7,
+          "startDate": "2023-07-06",
+          "endDate": "2023-07-12",
+          "status": "Not Started",
+          "dependencies": [201]
+        },
+        {
+          "id": 203,
+          "name": "Grading",
+          "duration": 8,
+          "startDate": "2023-07-13",
+          "endDate": "2023-07-20",
+          "status": "Not Started",
+          "dependencies": [202]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Foundation",
+      "startDate": "2023-07-21",
+      "endDate": "2023-08-20",
+      "tasks": [
+        {
+          "id": 301,
+          "name": "Footing Installation",
+          "duration": 10,
+          "startDate": "2023-07-21",
+          "endDate": "2023-07-30",
+          "status": "Not Started",
+          "dependencies": [203]
+        },
+        {
+          "id": 302,
+          "name": "Foundation Walls",
+          "duration": 12,
+          "startDate": "2023-07-31",
+          "endDate": "2023-08-11",
+          "status": "Not Started",
+          "dependencies": [301]
+        },
+        {
+          "id": 303,
+          "name": "Waterproofing",
+          "duration": 5,
+          "startDate": "2023-08-12",
+          "endDate": "2023-08-16",
+          "status": "Not Started",
+          "dependencies": [302]
+        },
+        {
+          "id": 304,
+          "name": "Foundation Inspection",
+          "duration": 4,
+          "startDate": "2023-08-17",
+          "endDate": "2023-08-20",
+          "status": "Not Started",
+          "dependencies": [303]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Framing",
+      "startDate": "2023-08-21",
+      "endDate": "2023-09-30",
+      "tasks": [
+        {
+          "id": 401,
+          "name": "Floor Framing",
+          "duration": 15,
+          "startDate": "2023-08-21",
+          "endDate": "2023-09-04",
+          "status": "Not Started",
+          "dependencies": [304]
+        },
+        {
+          "id": 402,
+          "name": "Wall Framing",
+          "duration": 15,
+          "startDate": "2023-09-05",
+          "endDate": "2023-09-19",
+          "status": "Not Started",
+          "dependencies": [401]
+        },
+        {
+          "id": 403,
+          "name": "Roof Framing",
+          "duration": 11,
+          "startDate": "2023-09-20",
+          "endDate": "2023-09-30",
+          "status": "Not Started",
+          "dependencies": [402]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "MEP Rough-ins",
+      "startDate": "2023-10-01",
+      "endDate": "2023-10-31",
+      "tasks": [
+        {
+          "id": 501,
+          "name": "Plumbing Rough-in",
+          "duration": 12,
+          "startDate": "2023-10-01",
+          "endDate": "2023-10-12",
+          "status": "Not Started",
+          "dependencies": [403]
+        },
+        {
+          "id": 502,
+          "name": "Electrical Rough-in",
+          "duration": 12,
+          "startDate": "2023-10-13",
+          "endDate": "2023-10-24",
+          "status": "Not Started",
+          "dependencies": [501]
+        },
+        {
+          "id": 503,
+          "name": "HVAC Installation",
+          "duration": 7,
+          "startDate": "2023-10-25",
+          "endDate": "2023-10-31",
+          "status": "Not Started",
+          "dependencies": [502]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Interior Finishing",
+      "startDate": "2023-11-01",
+      "endDate": "2023-11-30",
+      "tasks": [
+        {
+          "id": 601,
+          "name": "Drywall Installation",
+          "duration": 10,
+          "startDate": "2023-11-01",
+          "endDate": "2023-11-10",
+          "status": "Not Started",
+          "dependencies": [503]
+        },
+        {
+          "id": 602,
+          "name": "Painting",
+          "duration": 8,
+          "startDate": "2023-11-11",
+          "endDate": "2023-11-18",
+          "status": "Not Started",
+          "dependencies": [601]
+        },
+        {
+          "id": 603,
+          "name": "Flooring Installation",
+          "duration": 7,
+          "startDate": "2023-11-19",
+          "endDate": "2023-11-25",
+          "status": "Not Started",
+          "dependencies": [602]
+        },
+        {
+          "id": 604,
+          "name": "Trim and Finishes",
+          "duration": 5,
+          "startDate": "2023-11-26",
+          "endDate": "2023-11-30",
+          "status": "Not Started",
+          "dependencies": [603]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Project Completion",
+      "startDate": "2023-12-01",
+      "endDate": "2023-12-15",
+      "tasks": [
+        {
+          "id": 701,
+          "name": "Final Inspections",
+          "duration": 7,
+          "startDate": "2023-12-01",
+          "endDate": "2023-12-07",
+          "status": "Not Started",
+          "dependencies": [604]
+        },
+        {
+          "id": 702,
+          "name": "Punch List Completion",
+          "duration": 5,
+          "startDate": "2023-12-08",
+          "endDate": "2023-12-12",
+          "status": "Not Started",
+          "dependencies": [701]
+        },
+        {
+          "id": 703,
+          "name": "Final Cleanup and Handover",
+          "duration": 3,
+          "startDate": "2023-12-13",
+          "endDate": "2023-12-15",
+          "status": "Not Started",
+          "dependencies": [702]
+        }
+      ]
+    }
+  ]
+}
